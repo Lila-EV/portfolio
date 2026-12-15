@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand strong { display: block; font-size: 1.5rem; color: var(--navy); line-height: 1.1; }
+.brand small { color: var(--muted); }
+.header nav { display: flex; flex-wrap: wrap; gap: 8px; }

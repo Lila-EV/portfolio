@@ -1,0 +1,137 @@
+:root {
+  --navy: #2f175a;
+  --ink: #34406e;
+  --muted: #5d6796;
+  --lavender: #7a6cc4;
+  --aqua: #d6f3fb;
+  --sky: #bfe0fb;
+  --periwinkle: #c3c9f6;
+  --lilac: #cdb4f2; /* hover fill and the bottom of the water */
+  --lilac-text: #9a74d6; /* a shade deeper, so hovered text stays readable */
+  --blue: #4f7fe0;
+
+  font-family: 'Poppins', system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--lilac);
+}
+/* the water and the light rays are fixed layers, because background-attachment: fixed breaks on phones */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+}
+body::after {
+  z-index: -2;
+  background: linear-gradient(180deg, var(--aqua), var(--sky) 45%, var(--lilac));
+}
+/* light rays from the surface */
+body::before {
+  z-index: -1;
+  background: repeating-linear-gradient(105deg, transparent 0 70px, rgb(255 255 255 / 0.4) 110px, transparent 160px 260px);
+  mask-image: linear-gradient(#000, transparent 80%);
+}
+
+h1, h2, h3 { color: var(--navy); line-height: 1.15; margin: 0 0 0.4em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+p { margin: 0 0 1em; }
+a { color: var(--navy); }
+a:hover { color: var(--lilac-text); }
+img { display: block; max-width: 100%; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--lavender); outline-offset: 3px; }
+
+.shell { max-width: 980px; margin: 0 auto; padding: 18px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 22px 0; }
+
+.panel {
+  border-radius: 24px;
+  border: 1px solid rgb(255 255 255 / 0.85);
+  background: #eef7ff;
+  box-shadow: 0 10px 30px rgb(70 100 180 / 0.16), inset 0 1px 0 #fff;
+  padding: clamp(18px, 4vw, 32px);
+}
+
+.button, .pill {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.button {
+  padding: 10px 24px;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--blue);
+  box-shadow: 0 6px 16px rgb(70 110 220 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.5);
+  text-shadow: 0 1px 2px rgb(30 50 120 / 0.4);
+}
+.button-light, .pill {
+  color: var(--navy);
+  text-shadow: none;
+  background: #fff;
+  box-shadow: 0 4px 10px rgb(60 90 180 / 0.16);
+}
+.pill { padding: 6px 18px; border-radius: 12px; }
+.pill.active { background: #d6cff8; }
+.button:hover, .pill:hover { color: var(--navy); text-shadow: none; background: var(--lilac); transform: translateY(-2px); }
+
+.hero {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(36px, 9vw, 90px) clamp(8px, 4vw, 32px);
+}
+.hero-text { flex: 1 1 320px; }
+.hero .portrait { flex: 0 0 min(260px, 70%); margin-inline: auto; }
+.hero p { max-width: 30em; }
+.lead { font-size: 1.35rem; color: var(--lavender); line-height: 1.4; }
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head h1, .section-head h2, .section-head p { margin: 0; }
+.filters, .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.thumb {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 3px solid rgb(255 255 255 / 0.9);
+  background: var(--periwinkle);
+  box-shadow: 0 6px 16px rgb(60 90 180 / 0.18);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.wide { aspect-ratio: 16 / 9; margin-bottom: 24px; }
+
+.about-intro { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+.about-intro > div:last-child { flex: 1 1 320px; }
+.portrait { flex: 0 1 240px; aspect-ratio: 1; border-radius: 50%; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.tags li { padding: 4px 14px; border-radius: 99px; background: #fff; color: var(--navy); }
+
+.back { display: inline-block; margin-bottom: 14px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 24px; }
+.gallery .thumb { aspect-ratio: 16 / 10; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 28px; }
+
+.not-found { text-align: center; }
+.not-found span { font-size: 4rem; }
+
+.footer { padding: 16px; text-align: center; }

@@ -1,0 +1,31 @@
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+
+.card { display: block; text-decoration: none; }
+.card .thumb { aspect-ratio: 16 / 10; }
+.card .thumb img { transition: transform 0.4s; }
+.card:hover .thumb img, .card:focus-visible .thumb img { transform: scale(1.06); }
+.card-info { display: flex; align-items: center; gap: 10px; padding-top: 10px; }
+.card-text { flex: 1; min-width: 0; line-height: 1.25; }
+.card-text strong { display: block; color: var(--navy); }
+.card-text small { color: var(--muted); }
+.card-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(60 90 180 / 0.2);
+  transition: transform 0.2s;
+}
+.card:hover .card-arrow { transform: translateX(4px); color: var(--navy); background: var(--lilac); }
+.card:hover .card-text strong, .card:hover .card-text small { color: var(--lilac-text); }

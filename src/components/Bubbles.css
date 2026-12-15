@@ -1,0 +1,44 @@
+.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.bubble-track { position: absolute; top: 100%; animation: rise linear infinite both; }
+.bubble {
+  display: block;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  background:
+    radial-gradient(circle at 30% 28%, #fff 0 9%, transparent 16%),
+    radial-gradient(circle, transparent 52%, rgb(150 200 255 / 0.28) 70%, rgb(200 170 255 / 0.4));
+  box-shadow: 0 0 8px rgb(110 160 235 / 0.35);
+  animation: sway ease-in-out infinite alternate;
+}
+@keyframes rise { to { transform: translateY(calc(-100vh - 100px)); } }
+@keyframes sway { from { translate: -14px 0; } to { translate: 14px 0; } }
+
+.pop {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #8fc4ff;
+  animation: burst 0.45s ease-out forwards;
+}
+.pop i {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7ab4f5;
+  animation: droplet 0.45s ease-out forwards;
+}
+@keyframes burst { to { transform: scale(1.6); opacity: 0; } }
+@keyframes droplet {
+  from { transform: rotate(var(--angle)) translateX(8px); }
+  to { transform: rotate(var(--angle)) translateX(34px) scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-track { top: var(--top); animation: none; }
+  .bubble { animation: none; }
+  .pop { animation: fade 0.2s forwards; }
+  .pop i { display: none; }
+}
+@keyframes fade { to { opacity: 0; } }
