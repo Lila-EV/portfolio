@@ -6,7 +6,6 @@ export default function Header() {
   return (
     <header className="header panel">
       <Link to="/" className="brand">
-        <img src="favicon.svg" alt="" width="44" height="44" />
         <span>
           <strong>{site.name}</strong>
           <small>{site.tagline}</small>
