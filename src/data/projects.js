@@ -24,7 +24,22 @@ function placeholder(slug, title, type, summary, featured = true) {
 }
 
 export const projects = [
-  placeholder('coral-reef', 'Coral Reef', 'art', 'An illustrated world beneath the waves.'),
+  {
+  slug: 'starborn',
+  title: 'Starborn',
+  type: 'art',
+  featured: true,
+  summary: 'An animated film retelling the Birth of Venus.',
+  description: [
+    'A retelling of the Greek Myth the Birth of Aphrodite. Told through paper puppets, featured in the Boston Silver Screen Festival 2025.',
+    'Second paragraph: your process and what you learned.',
+  ],
+  tools: ['Dragonframe', 'After Effects', 'Paper Puppets'],
+  thumbnail: 'projects/coral-reef-cover.jpg',
+  gallery: ['projects/coral-reef-1.jpg', 'projects/coral-reef-2.jpg'],
+  links: [],
+  youtube: 'L-jrvp6j9-k',
+},
   placeholder('tidepool', 'Tidepool', 'web', 'A cosy web app for collecting little finds.'),
   {...placeholder('moonjelly', 'Moonjelly', 'art', 'A short looping animation about drifting.'), youtube: 'izGwDsrQ1eQ' },
   placeholder('lighthouse', 'Lighthouse', 'web', 'A task manager that keeps you on course.'),

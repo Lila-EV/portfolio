@@ -13,7 +13,7 @@ export default function Header() {
       </Link>
       <nav aria-label="Main">
         <NavLink to="/" end className="pill">Home</NavLink>
-        <NavLink to="/projects" className="pill">Projects</NavLink>
+        <NavLink to="/projects" className="pill">Portfolio</NavLink>
         <NavLink to="/about" className="pill">About</NavLink>
       </nav>
     </header>

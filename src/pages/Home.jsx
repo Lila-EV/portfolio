@@ -10,13 +10,13 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-text">
-          <h1>Hi, I'm {site.name}</h1>
+          <h1>Hi! I'm {site.name}</h1>
           <p className="lead">{site.heroLine}</p>
           <p>{site.heroText}</p>
-          <Link to="/projects" className="button button-light">Explore My Work →</Link>
+          <Link to="/projects" className="button button-light">Check out my work→</Link>
         </div>
         <div className="thumb portrait">
-          <img src={site.portrait} alt="Placeholder portrait" />
+          <img src={site.portrait} alt="A headshot of Lila" />
         </div>
       </section>
 
@@ -24,7 +24,6 @@ export default function Home() {
         <div className="section-head">
           <div>
             <h2>Featured Projects</h2>
-            <p>A selection of WebApps and Animations</p>
           </div>
           <Link to="/projects" className="button button-light">View All →</Link>
         </div>

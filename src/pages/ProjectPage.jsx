@@ -15,7 +15,7 @@ export default function ProjectPage() {
 
   return (
     <article className="panel project">
-      <Link to="/projects" className="back">← All work</Link>
+      <Link to="/projects" className="back">← Portfolio</Link>
       <h1>{project.title}</h1>
       <p className="lead">{typeLabels[project.type]}</p>
             {project.youtube ? (
