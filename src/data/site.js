@@ -17,7 +17,7 @@ export const site = {
   links: [
     { label: 'Email', href: 'mailto:lilavair@proton.me' },
     { label: 'GitHub', href: 'https://github.com/Lila-EV' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lila-vair-258658316/' },
     { label: 'Youtube', href: 'https://readymag.website/u1228479286/LilaV/lilavairanimation/' },
   ],
 }
