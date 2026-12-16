@@ -25,7 +25,8 @@ export default function About() {
       </section>
 
       <section className="panel">
-        <h2>Let's connect</h2>
+        <h2>Let's connect!</h2>
+        <p>Click on the links below!</p>
         <div className="actions">
           {site.links.map((link) => (
             <a key={link.label} className="button button-light" href={link.href} target="_blank" rel="noreferrer">

@@ -24,7 +24,7 @@ export default function Home() {
         <div className="section-head">
           <div>
             <h2>Featured Projects</h2>
-            <p>A selection of creative and web app work.</p>
+            <p>A selection of WebApps and Animations</p>
           </div>
           <Link to="/projects" className="button button-light">View All →</Link>
         </div>
