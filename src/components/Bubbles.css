@@ -1,4 +1,4 @@
-.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .bubble-track { position: absolute; top: 100%; animation: rise linear infinite both; }
 .bubble-track { filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.8)); }
 /* the floaters are four-point sparkles, like the banner */

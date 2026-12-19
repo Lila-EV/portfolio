@@ -1,0 +1,26 @@
+.zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+
+.lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: clamp(16px, 4vw, 40px);
+  border: 0;
+  background: rgb(59 26 143 / 0.88);
+  cursor: zoom-out;
+}
+.lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.thumb .lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100% - 64px);
+  object-fit: contain;
+  border-radius: 16px;
+  border: 3px solid #fff;
+  box-shadow: 6px 6px 0 var(--deep);
+}
+.lightbox-close { flex: none; cursor: pointer; }

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { projects, typeLabels } from '../data/projects.js'
 import NotFound from './NotFound.jsx'
+import GalleryImage from '../components/GalleryImage.jsx'
 import YouTube from '../components/Youtube.jsx'
 
 export default function ProjectPage() {
@@ -48,9 +49,7 @@ export default function ProjectPage() {
 
       <div className="gallery">
         {project.gallery.map((src, i) => (
-          <div className="thumb" key={src}>
-            <img src={src} alt={`${project.title} detail ${i + 1}`} loading="lazy" />
-          </div>
+          <GalleryImage key={src} src={src} alt={`${project.title} detail ${i + 1}`} />
         ))}
       </div>
 

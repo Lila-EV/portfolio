@@ -6,7 +6,7 @@ How to update and look after your portfolio. All file paths start from the `port
 
 - **Basics:** [Running the site](#running-the-site) · [Where everything lives](#where-everything-lives)
 - **Pages:** [Header and footer](#header-and-footer) · [Home](#home-page) · [All Work](#all-work-page) · [Project pages](#project-pages) · [About](#about-page) · [Not Found](#not-found-page)
-- **Actions:** [Change a description](#change-a-project-description) · [Add a project page](#add-a-project-page) · [Remove, reorder or feature](#remove-reorder-or-feature-a-project) · [Your own pictures](#add-or-change-your-own-pictures) · [Online images](#display-images-hosted-online) · [YouTube films](#add-a-youtube-film) · [Text, links and email](#edit-text-links-and-email) · [Colours, fonts and bubbles](#change-colours-fonts-and-bubbles)
+- **Actions:** [Change a description](#change-a-project-description) · [Add a project page](#add-a-project-page) · [Remove, reorder or feature](#remove-reorder-or-feature-a-project) · [Your own pictures](#add-or-change-your-own-pictures) · [Online images](#display-images-hosted-online) · [YouTube films](#add-a-youtube-film) · [Text, links and email](#edit-text-links-and-email) · [Colours, fonts and sparkles](#change-colours-fonts-and-sparkles) · [Hover shadows and button shapes](#hover-shadows-and-button-shapes)
 - **Upkeep:** [Check your changes](#check-your-changes) · [Back up](#back-up-your-work) · [Update packages](#update-packages) · [Troubleshooting](#troubleshooting)
 
 ---
@@ -32,10 +32,12 @@ Open the address it prints (usually http://localhost:5173). The page updates by 
 | Your name, portrait, bio, skills, contact links, email | `src/data/site.js` |
 | Your own image files | `public/projects/` |
 | Colours, spacing, general styling | `src/index.css` |
-| Bubbles | `src/components/Bubbles.jsx` and `Bubbles.css` |
+| Header, project cards, video button | `Header.css`, `ProjectGrid.css`, `Youtube.css` in `src/components/` |
+| Sparkles (the floating stars) | `src/components/Bubbles.jsx` and `Bubbles.css` |
+| Enlarged gallery pictures | `src/components/GalleryImage.jsx` and `GalleryImage.css` |
 | Headings and button wording on a page | `src/pages/` |
 | Browser tab title and search description | `index.html` |
-| Starfish icon | `public/favicon.svg` |
+| Browser tab icon | `public/favicon.ico` |
 
 Most updates only need the two files in `src/data/`.
 
@@ -47,10 +49,10 @@ These appear on every page.
 
 | Part | Where to change it |
 |---|---|
-| Name beside the starfish | `name` in `site.js` |
+| Name at the top left | `name` in `site.js` |
 | Line under the name | `tagline` in `site.js` |
-| Starfish | `public/favicon.svg` (also the browser tab icon) |
-| Nav buttons (Home, Projects, About) | `src/components/Header.jsx` |
+| Browser tab icon | `public/favicon.ico` |
+| Nav buttons (Home, Portfolio, About) | `src/components/Header.jsx` |
 | "Website by …" | `footerName` in `site.js` |
 | Footer email | `email` in `site.js` |
 
@@ -61,10 +63,10 @@ The browser tab title is separate. If you change your name or tagline, also edit
 | Part | Where to change it |
 |---|---|
 | "Hi, I'm …" | `name` in `site.js` |
-| Large purple line | `heroLine` in `site.js` |
+| Large purple line under it | `heroLine` in `site.js` |
 | Small paragraph | `heroText` in `site.js` |
-| Circle picture | `portrait` in `site.js` |
-| "Explore My Work", "Featured Projects" and its subtitle | `src/pages/Home.jsx` |
+| Rounded-square picture | `portrait` in `site.js` |
+| "Check out my work", "Featured Projects" and "View All" | `src/pages/Home.jsx` |
 | Which projects show | `featured` and order in `projects.js` |
 
 ## All Work page
@@ -86,10 +88,12 @@ You don't create a file for each project. One template, `src/pages/ProjectPage.j
 | "Creative" or "Web App" | `type` |
 | Video, or the large picture if there is no video | `youtube`, otherwise `thumbnail` |
 | Paragraphs | `description` |
-| Small round tags | `tools` |
+| Small tags | `tools` |
 | Buttons | `links` |
-| Extra pictures | `gallery` |
+| Extra pictures (click one to enlarge it) | `gallery` |
 | Previous and next | Automatic, from the order of the list |
+
+Gallery pictures open bigger when clicked. Click the picture, click the dark area, press `Esc` or use the Close button to shut it. The large cover picture at the top doesn't enlarge.
 
 The address of each page ends in `/#/projects/` followed by the project's `slug`.
 
@@ -97,7 +101,7 @@ The address of each page ends in `/#/projects/` followed by the project's `slug`
 
 | Part | Where to change it |
 |---|---|
-| Portrait | `portrait` in `site.js` (same picture as the home page) |
+| Portrait (rounded square) | `portrait` in `site.js` (same picture as the home page) |
 | Bio paragraphs | `bio` in `site.js` |
 | Skills & Tools | `skills` in `site.js` |
 | "Let's connect" buttons | `links` in `site.js` |
@@ -299,7 +303,7 @@ Open `src/data/site.js`. Change only the text between the quotes.
 
 - **Add a bio paragraph:** add another quoted string to `bio`, followed by a comma.
 
-## Change colours, fonts and bubbles
+## Change colours, fonts and sparkles
 
 **Colours** are at the top of `src/index.css`:
 
@@ -307,22 +311,45 @@ Open `src/data/site.js`. Change only the text between the quotes.
 |---|---|
 | `--navy` | Headings and button text |
 | `--ink` | Body text |
-| `--muted` | Small text |
-| `--lavender` | Large purple lines |
-| `--aqua`, `--sky`, `--lilac` | Background, top to bottom |
-| `--lilac` | Also the hover colour |
+| `--muted` | Small grey-purple text (the tagline and card labels). Keep it dark enough to read |
+| `--lavender` | The large purple line on the home page |
+| `--violet` | The solid purple page background |
+| `--pale` | The light lavender panels |
+| `--deep` | The dark purple hard shadow |
+| `--lilac` | Hover colour, and the colour of the current page's nav button |
 | `--lilac-text` | Hovered links |
-| `--blue` | Blue buttons |
+| `--blue` | The darker purple on the main buttons |
+| `--periwinkle` | Soft fill behind pictures that haven't loaded |
 
-Panel colour is the `background` line under `.panel`. Light rays are under `body::before`.
+The light-purple halftone dots on the sides are under `body::before` (change the `#c4a8ff` colour there). The background colour itself is `--violet`.
 
-**Font:** the site uses Poppins. To change it, install another from [Fontsource](https://fontsource.org) (for example `npm install @fontsource/nunito`), change the three import lines in `src/main.jsx`, then change `font-family` in `src/index.css`.
+**Fonts:** the site uses two.
 
-**Bubbles**, in `src/components/Bubbles.jsx`:
+- **Poppins** for normal text.
+- **Racing Sans One** for the big headings and your name. It is set by `--display` at the top of `src/index.css`.
 
-- How often: `const INTERVAL = 10` (seconds between bubbles).
+To change one, install another from [Fontsource](https://fontsource.org) (for example `npm install @fontsource/nunito`), change the matching import lines in `src/main.jsx`, then change `font-family` or `--display` in `src/index.css`.
+
+**Sparkles** are the white four-point stars that float up the page. They live in `src/components/Bubbles.jsx` (the file keeps its old name) and `Bubbles.css`. You can pop one by clicking it.
+
+- How often: `const INTERVAL = 10` (seconds between sparkles).
 - How many: `window.innerWidth < 600 ? 4 : 5` (phones : larger screens).
 - Size: `size: random(18, 62)` (smallest, largest, in pixels).
+- Shape: `clip-path` under `.bubble` in `Bubbles.css`.
+
+They float **behind** the panels so they never cover your text. If you want them in front, set `z-index` on `.bubbles` back to a high number, such as `10`.
+
+## Hover shadows and button shapes
+
+- **Hover-only shadow:** the dark purple shadow shows only when you hover over the pictures (and project cards), the nav buttons and the "View All" button. The shadow is `box-shadow: ... var(--deep)` on `.thumb:hover` and `.pill:hover` in `src/index.css`.
+- **Always-on shadow:** the panels, the "Check out my work" button and the small arrow circles keep their shadow all the time.
+- **Button shape:** buttons are rounded rectangles. Change `border-radius` under `.button` and `.pill` in `src/index.css`. A big number like `99px` makes them pill-shaped again.
+- **Outlines:** there are no white outlines on panels or buttons. The borders are there but see-through, which keeps sizes steady.
+- **Current page:** the active nav or filter button is lilac with a dark purple outline. That's `.pill.active`.
+- **Headshot shape:** `border-radius` under `.portrait`. `50%` makes it a circle.
+- **Slanted text:** only the big headings and your name are slanted. Other text is upright.
+
+**Keep it easy to read:** body text, headings and button labels all pass the contrast checks. If you change a colour, make sure text stays clearly darker or lighter than what's behind it. A free checker like [webaim.org/resources/contrastchecker](https://webaim.org/resources/contrastchecker/) helps. Small text should reach at least 4.5. Small text is set to at least 14px (`small` in `src/index.css`).
 
 ---
 
@@ -339,15 +366,7 @@ Then click through the pages you changed, and narrow the browser window to check
 
 ## Back up your work
 
-The folder isn't tracked by git yet. Set it up once:
-
-```bash
-git init
-git add .
-git commit -m "First version of my portfolio"
-```
-
-After each update:
+The folder is already tracked by git. After each update:
 
 ```bash
 git add .
