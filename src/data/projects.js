@@ -89,6 +89,25 @@ export const projects = [
   gallery: ['projects/coral-reef-1.jpg', 'projects/coral-reef-2.jpg'],
   links: [],
 },
+{
+  slug: 'All in a days work',
+  title: "All in a day's work",
+  type: 'art',
+  featured: true,
+  summary: 'An animated film about the life of a flowershop owner',
+  description: [
+    'meowmeow meow',
+    'meow meow',
+  ],
+  tools: ['ToonBoom Harmony', 'After Effects', 'Photoshop'],
+  thumbnail: 'projects/coral-reef-cover.jpg',
+  gallery: [  'projects/my-image-1.jpg',
+  'projects/my-image-2.jpg',
+  'projects/my-image-3.jpg',
+  'projects/my-image-4.jpg',],
+  links: [],
+  youtube: 'L-jrvp6j9-k',
+},
 
   placeholder('current', 'Current', 'web', 'A tiny word game.'),
 ]

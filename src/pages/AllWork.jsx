@@ -17,7 +17,6 @@ export default function AllWork() {
       <div className="section-head">
         <div>
           <h1>All Work</h1>
-          <p>Everything in one place.</p>
         </div>
         <div className="filters" role="group" aria-label="Filter projects">
           {filters.map(({ value, label }) => (
