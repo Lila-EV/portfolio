@@ -1,14 +1,18 @@
 :root {
-  --navy: #2f175a;
-  --ink: #34406e;
-  --muted: #5d6796;
-  --lavender: #7a6cc4;
-  --aqua: #d6f3fb;
-  --sky: #bfe0fb;
-  --periwinkle: #c3c9f6;
-  --lilac: #cdb4f2; /* hover fill and the bottom of the water */
-  --lilac-text: #9a74d6; /* a shade deeper, so hovered text stays readable */
-  --blue: #4f7fe0;
+  --navy: #3b1a8f; /* deep purple: headings and strong text */
+  --ink: #4a2aa0;
+  --muted: #7d5fd0;
+  --lavender: #7a3cf0;
+  --aqua: #a874ff; /* top of the background */
+  --sky: #9560ff;
+  --periwinkle: #d9ccff;
+  --lilac: #cdb6ff; /* hover fill */
+  --lilac-text: #7a3cf0; /* hovered text stays readable */
+  --blue: #7a3cf0; /* main button fill */
+  --violet: #9560ff;
+  --deep: #4a1fb5; /* the hard drop shadow behind the name in the banner */
+  --pale: #f1ecff; /* the pale lavender strip */
+  --display: 'Racing Sans One', 'Poppins', system-ui, sans-serif;
 
   font-family: 'Poppins', system-ui, sans-serif;
   line-height: 1.6;
@@ -22,7 +26,7 @@ body {
   min-height: 100vh;
   background: var(--lilac);
 }
-/* the water and the light rays are fixed layers, because background-attachment: fixed breaks on phones */
+/* the purple backdrop and its halftone stars are fixed layers, because background-attachment: fixed breaks on phones */
 body::before, body::after {
   content: '';
   position: fixed;
@@ -30,16 +34,18 @@ body::before, body::after {
 }
 body::after {
   z-index: -2;
-  background: linear-gradient(180deg, var(--aqua), var(--sky) 45%, var(--lilac));
+  background: var(--violet);
 }
-/* light rays from the surface */
+/* halftone dots fading in from the edges, like the banner */
 body::before {
   z-index: -1;
-  background: repeating-linear-gradient(105deg, transparent 0 70px, rgb(255 255 255 / 0.4) 110px, transparent 160px 260px);
-  mask-image: linear-gradient(#000, transparent 80%);
+  background-image: radial-gradient(circle, #c4a8ff 0 1.6px, transparent 2.2px);
+  background-size: 11px 11px;
+  mask-image: linear-gradient(90deg, #000, transparent 22%, transparent 78%, #000);
 }
 
-h1, h2, h3 { color: var(--navy); line-height: 1.15; margin: 0 0 0.4em; }
+h1, h2, h3 { color: var(--navy); line-height: 1.15; margin: 0 0 0.4em; font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; }
+h1, h2 { text-shadow: 3px 3px 0 var(--periwinkle); }
 h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
 p { margin: 0 0 1em; }
 a { color: var(--navy); }
@@ -52,9 +58,9 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 
 
 .panel {
   border-radius: 24px;
-  border: 1px solid rgb(255 255 255 / 0.85);
-  background: #eef7ff;
-  box-shadow: 0 10px 30px rgb(70 100 180 / 0.16), inset 0 1px 0 #fff;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  background: var(--pale);
+  box-shadow: 6px 6px 0 var(--deep);
   padding: clamp(18px, 4vw, 32px);
 }
 
@@ -62,28 +68,32 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 
   display: inline-block;
   font: inherit;
   font-weight: 700;
+  font-style: italic;
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid rgb(255 255 255 / 0.9);
+  border: 2px solid #fff;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .button {
   padding: 10px 24px;
-  border-radius: 14px;
+  border-radius: 99px;
   color: #fff;
   background: var(--blue);
-  box-shadow: 0 6px 16px rgb(70 110 220 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.5);
-  text-shadow: 0 1px 2px rgb(30 50 120 / 0.4);
+  box-shadow: 3px 3px 0 var(--deep);
+  text-shadow: none;
 }
 .button-light, .pill {
   color: var(--navy);
   text-shadow: none;
   background: #fff;
-  box-shadow: 0 4px 10px rgb(60 90 180 / 0.16);
+  box-shadow: 3px 3px 0 var(--deep);
 }
-.pill { padding: 6px 18px; border-radius: 12px; }
-.pill.active { background: #d6cff8; }
+.pill, .section-head .button-light { box-shadow: none; }
+.pill:hover, .section-head .button-light:hover { box-shadow: 3px 3px 0 var(--deep); }
+.pill { padding: 6px 18px; border-radius: 99px; }
+.pill.active { background: var(--blue); color: #fff; }
 .button:hover, .pill:hover { color: var(--navy); text-shadow: none; background: var(--lilac); transform: translateY(-2px); }
+.pill.active:hover { color: var(--navy); }
 
 .hero {
   display: flex;
@@ -92,11 +102,17 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 
   justify-content: space-between;
   gap: 32px;
   padding: clamp(36px, 9vw, 90px) clamp(8px, 4vw, 32px);
+  /* the panel container */
+  border-radius: 24px;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  background: var(--pale);
+  box-shadow: 6px 6px 0 var(--deep);
+  padding-inline: clamp(18px, 4vw, 32px);
 }
 .hero-text { flex: 1 1 320px; }
 .hero .portrait { flex: 0 0 min(260px, 70%); margin-inline: auto; }
 .hero p { max-width: 30em; }
-.lead { font-size: 1.35rem; color: var(--lavender); line-height: 1.4; }
+.lead { font-size: 1.35rem; font-weight: 700; font-style: italic; color: var(--lavender); line-height: 1.4; }
 
 .section-head {
   display: flex;
@@ -112,19 +128,20 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 
 .thumb {
   overflow: hidden;
   border-radius: 16px;
-  border: 3px solid rgb(255 255 255 / 0.9);
+  border: 3px solid #fff;
   background: var(--periwinkle);
-  box-shadow: 0 6px 16px rgb(60 90 180 / 0.18);
+  transition: box-shadow 0.2s;
 }
+.thumb:hover { box-shadow: 4px 4px 0 var(--deep); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .wide { aspect-ratio: 16 / 9; margin-bottom: 24px; }
 
 .about-intro { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
 .about-intro > div:last-child { flex: 1 1 320px; }
-.portrait { flex: 0 1 240px; aspect-ratio: 1; border-radius: 50%; }
+.portrait { flex: 0 1 240px; aspect-ratio: 1; border-radius: 28px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
-.tags li { padding: 4px 14px; border-radius: 99px; background: #fff; color: var(--navy); }
+.tags li { padding: 4px 14px; border-radius: 99px; background: #fff; color: var(--navy); font-weight: 700; font-style: italic; box-shadow: 2px 2px 0 var(--periwinkle); }
 
 .back { display: inline-block; margin-bottom: 14px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 24px; }

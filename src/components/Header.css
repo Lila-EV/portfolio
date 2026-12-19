@@ -7,6 +7,6 @@
   padding: 14px 22px;
 }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand strong { display: block; font-size: 1.5rem; color: var(--navy); line-height: 1.1; }
-.brand small { color: var(--muted); }
+.brand strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.7rem; color: var(--navy); line-height: 1.1; text-shadow: 2px 2px 0 var(--periwinkle); }
+.brand small { color: var(--muted); font-weight: 700; font-style: italic; }
 .header nav { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -15,7 +15,7 @@
 .card:hover .thumb img, .card:focus-visible .thumb img { transform: scale(1.06); }
 .card-info { display: flex; align-items: center; gap: 10px; padding-top: 10px; }
 .card-text { flex: 1; min-width: 0; line-height: 1.25; }
-.card-text strong { display: block; color: var(--navy); }
+.card-text strong { display: block; color: var(--navy); font-style: italic; }
 .card-text small { color: var(--muted); }
 .card-arrow {
   display: grid;
@@ -24,8 +24,9 @@
   height: 32px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 3px 8px rgb(60 90 180 / 0.2);
+  box-shadow: 2px 2px 0 var(--deep);
   transition: transform 0.2s;
 }
+.card:hover .thumb, .card:focus-visible .thumb { box-shadow: 4px 4px 0 var(--deep); }
 .card:hover .card-arrow { transform: translateX(4px); color: var(--navy); background: var(--lilac); }
 .card:hover .card-text strong, .card:hover .card-text small { color: var(--lilac-text); }

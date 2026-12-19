@@ -1,13 +1,11 @@
 .bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
 .bubble-track { position: absolute; top: 100%; animation: rise linear infinite both; }
+.bubble-track { filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.8)); }
+/* the floaters are four-point sparkles, like the banner */
 .bubble {
   display: block;
-  border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.9);
-  background:
-    radial-gradient(circle at 30% 28%, #fff 0 9%, transparent 16%),
-    radial-gradient(circle, transparent 52%, rgb(150 200 255 / 0.28) 70%, rgb(200 170 255 / 0.4));
-  box-shadow: 0 0 8px rgb(110 160 235 / 0.35);
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   animation: sway ease-in-out infinite alternate;
 }
 @keyframes rise { to { transform: translateY(calc(-100vh - 100px)); } }
@@ -16,7 +14,7 @@
 .pop {
   position: absolute;
   border-radius: 50%;
-  border: 2px solid #8fc4ff;
+  border: 2px solid #fff;
   animation: burst 0.45s ease-out forwards;
 }
 .pop i {
@@ -26,7 +24,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7ab4f5;
+  background: #fff;
   animation: droplet 0.45s ease-out forwards;
 }
 @keyframes burst { to { transform: scale(1.6); opacity: 0; } }
