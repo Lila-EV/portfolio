@@ -12,7 +12,7 @@ export const site = {
   bio: [
     "Lila Vair is a fullstack web developer, multimedia animator, and creative technologist. She aims to tell community driven narratives inspired by her multicultural background and her love for the fantastical. She brings a working knowledge of how code, creativity, and customer needs meet.",
     'Hailing from San Pedro Sula, Honduras Lila holds a Bachelor of Fine Arts from the Massachusetts College of Art and Design and a Certificate of Software Development & AI from Le Wagon Montreal.',
-    "When she isn't working on a film or typing away Lila can be found behind the scenes at a theatre."
+    "When she isn't working on a film or typing away Lila can be found behind the scenes in theatre. She also enjoys scuba diving."
   ],
   skills: ['Ruby on Rails', 'Python', 'HTML & CSS', 'JavaScript', 'React.js', 'Git', '2D Animation', 'Toon Boom Harmony', 'Adobe Photoshop', 'Blender', 'Adobe After Effects', 'Storyboard Pro', 'Adobe Illustrator','Davinci Resolve', 'Canva', 'Procreate'],
   links: [
