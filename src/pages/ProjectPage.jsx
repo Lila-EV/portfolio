@@ -16,7 +16,7 @@ export default function ProjectPage() {
 
   return (
     <article className="panel project">
-      <Link to="/projects" className="back">← Portfolio</Link>
+      <Link to="/projects" className="button button-light back">← Portfolio</Link>
       <h1>{project.title}</h1>
 
       {project.description.map((text) => (
@@ -45,7 +45,6 @@ export default function ProjectPage() {
           <img src={project.thumbnail} alt={`${project.title} cover`} />
         </div>
       )}
-
 
       <div className="gallery">
         {project.gallery.map((src, i) => (

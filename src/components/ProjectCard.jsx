@@ -12,7 +12,6 @@ export default function ProjectCard({ project }) {
           <strong>{project.title}</strong>
           <small>{typeLabels[project.type]}</small>
         </span>
-        <span className="card-arrow" aria-hidden="true">→</span>
       </div>
     </Link>
   )
