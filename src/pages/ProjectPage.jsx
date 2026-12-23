@@ -18,25 +18,10 @@ export default function ProjectPage() {
     <article className="panel project">
       <Link to="/projects" className="back">← Portfolio</Link>
       <h1>{project.title}</h1>
-      <p className="lead">{typeLabels[project.type]}</p>
-            {project.youtube ? (
-        <YouTube key={project.slug} id={project.youtube} title={project.title} />
-      ) : (
-        <div className="thumb wide">
-          <img src={project.thumbnail} alt={`${project.title} cover`} />
-        </div>
-      )}
 
       {project.description.map((text) => (
         <p key={text}>{text}</p>
       ))}
-
-      <ul className="tags" aria-label="Tools used">
-        {project.tools.map((tool) => (
-          <li key={tool}>{tool}</li>
-        ))}
-      </ul>
-
       {project.links.length > 0 && (
         <div className="actions">
           {project.links.map((link) => (
@@ -46,6 +31,21 @@ export default function ProjectPage() {
           ))}
         </div>
       )}
+
+      <ul className="tags" aria-label="Tools used">
+        {project.tools.map((tool) => (
+          <li key={tool}>{tool}</li>
+        ))}
+      </ul>
+
+            {project.youtube ? (
+        <YouTube key={project.slug} id={project.youtube} title={project.title} />
+      ) : (
+        <div className="thumb wide">
+          <img src={project.thumbnail} alt={`${project.title} cover`} />
+        </div>
+      )}
+
 
       <div className="gallery">
         {project.gallery.map((src, i) => (

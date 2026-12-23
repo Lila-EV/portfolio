@@ -2,15 +2,15 @@
 export const site = {
   name: 'Lila Vair',
   footerName: 'Lila V.',
-  tagline: 'Multimedia Animator & Fullstack Developer',
+  tagline: 'Creative Technologist & Multimedia Animator',
   email: 'lilavair@proton.me',
   // used on the homepage and About page, e.g. 'projects/me.jpg'
   portrait: '../me.png',
   heroLine: 'Animating fantastical stories and coding colourful apps.',
   heroText:
-    "I'm a multimedia animator and fullstack web developer focused on telling stories inspired by my multicultural background. I create colourful, functional webpages to find creative solutions.",
+    "I'm a multimedia animator, fullstack web developer, and creative technologist focused on telling stories inspired by my multicultural background. I create colourful, functional webpages to find creative solutions.",
   bio: [
-    "Lila Vair is a Fullstack web developer, multimedia animator, and designer. She aims to design",
+    "Lila Vair is a fullstack web developer, multimedia animator, and creative technologist. She aims to build ",
     'Hailing from San Pedro Sula, Honduras Lila holds a Bachelor of Fine Arts from the Massachusetts College of Art and Design and a Diploma of Software development from Le Wagon Montreal.',
   ],
   skills: ['Ruby on Rails', 'Python', 'HTML & CSS', 'JavaScript', 'React', 'Git', '2D Animation', 'Toon Boom Harmony', 'Adobe Photoshop', 'Blender', 'Adobe After Effects', 'Davinci Resolve'],
