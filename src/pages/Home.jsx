@@ -23,7 +23,7 @@ export default function Home() {
       <section className="panel">
         <div className="section-head">
           <div>
-            <h2>Featured Projects</h2>
+            <h1>Featured Projects</h1>
           </div>
           <Link to="/projects" className="button button-light">View All →</Link>
         </div>
