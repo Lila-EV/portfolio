@@ -78,8 +78,8 @@ export const projects = [
   featured: true,
   summary: "An animated film about the mistranslation of Pandora's Jar",
   description: [
-    "A work in progress. Pandora's Box has been mistranslated and misrepresented for many years. The most common version of the myth is the one where Pandora opens a box",
-    "Created thanks to the funding of the ArtsLinkNB Creation Grant."
+    "A work in progress. Pandora's myth has been mistranslated and misrepresented for millenia. The most common version of the myth is the one where Pandora opens a box, what if it was never a box to begin with?",
+    "This project would not have been possible without the ArtsLink NB Creation Grant."
   ],
   tools: ['Blender','Photoshop', 'DavinciResolve','Eagle Animation','Krita', 'Animlab'],
   thumbnail: 'projects/coral-reef-cover.jpg',
@@ -97,7 +97,6 @@ export const projects = [
   summary: 'An animated film retelling the Birth of Venus.',
   description: [
     'A retelling of the Greek Myth the Birth of Aphrodite. Told through paper puppets, featured in the Boston Silver Screen Festival 2025.',
-    'Second paragraph: your process and what you learned.',
   ],
   tools: ['Dragonframe', 'After Effects', 'Paper Puppets', 'Photoshop', 'Toon Boom Harmony'],
   thumbnail: 'https://files.catbox.moe/a8tdom.jpg',
