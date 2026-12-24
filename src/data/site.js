@@ -14,7 +14,7 @@ export const site = {
     'Hailing from San Pedro Sula, Honduras Lila holds a Bachelor of Fine Arts from the Massachusetts College of Art and Design and a Certificate of Software Development & AI from Le Wagon Montreal.',
     "When she isn't working on a film or typing away Lila can be found behind the scenes in theatre. She also enjoys scuba diving."
   ],
-  skills: ['Ruby on Rails', 'Python', 'HTML & CSS', 'JavaScript', 'React.js', 'Git', '2D Animation', 'Toon Boom Harmony', 'Adobe Photoshop', 'Blender', 'Adobe After Effects', 'Storyboard Pro', 'Adobe Illustrator','Davinci Resolve', 'Canva', 'Procreate'],
+  skills: ['Ruby on Rails', 'Python', 'HTML & CSS', 'JavaScript', 'React.js', 'Figma', 'Git', '2D Animation', 'Toon Boom Harmony', 'Adobe Photoshop', 'Blender', 'Adobe After Effects', 'Storyboard Pro', 'Adobe Illustrator','Davinci Resolve', 'Canva', 'Procreate'],
   links: [
     { label: 'Email', href: 'mailto:lilavair@proton.me' },
     { label: 'GitHub', href: 'https://github.com/Lila-EV' },
