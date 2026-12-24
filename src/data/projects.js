@@ -72,21 +72,6 @@ export const projects = [
   youtube: 'ojR_xWlct6k',
 },
 {
-  slug: "pandora's jar",
-  title: "Pandora's Jar",
-  type: 'art',
-  featured: true,
-  summary: "An animated film about the mistranslation of Pandora's Jar",
-  description: [
-    "A work in progress. Pandora's myth has been mistranslated and misrepresented for millenia. The most common version of the myth is the one where Pandora opens a box, what if it was never a box to begin with?",
-    "This project was made possible thanks to the ArtsLink NB Creation Grant."
-  ],
-  tools: ['Blender','Photoshop', 'DavinciResolve','Eagle Animation','Krita', 'Animlab'],
-  thumbnail: 'projects/coral-reef-cover.jpg',
-  gallery: [],
-  links: [],
-},
-{
   slug: 'starborn',
   title: 'Starborn',
   type: 'art',
