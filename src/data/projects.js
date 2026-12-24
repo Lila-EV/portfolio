@@ -47,10 +47,10 @@ export const projects = [
   featured: true,
   summary: 'A cooking app that works with you!',
   description: [
-    'Cook with me cooking cat! A Rails based web app to help busy cooks work with ingredients they already have.',
-    'Meow meow meow',
+    'A Rails based web app to help busy cooks work with ingredients they already have with a built-in AI assistant that can edit recipes based on input given by the user, at any time of the process.',
+    'I worked as lead developer on the project, translating product requirements into features, including favourites and recents functionality. Used Claude Code to help develop AI agent logic that lets users update and edit recipes from natural-language requests, and debugged the edge cases this created.',
   ],
-  tools: ['Ruby on Rails', 'PostgresSQL','HTML/CSS', 'JavaScript', 'Ruby LLM', 'Figma'],
+  tools: ['Ruby on Rails', 'PostgresSQL','HTML/CSS', 'JavaScript', 'Ruby LLM', 'Figma', 'The MealDB', 'Claude Code'],
   thumbnail: 'https://files.catbox.moe/75ogvn.png',
   gallery: [],
   links: [{ label: 'View the code', href: 'https://github.com/Lila-EV/cook-with-me' }],
@@ -62,8 +62,8 @@ export const projects = [
   featured: true,
   summary: 'Plan your itinerary, organize your trip, and get suggestions!',
   description: [
-    'meow meow meow meow',
-    'meow meow meow',
+    "Let's make your dream trip, a reality! A Rails based web app to plan itineraries and organize trips with a built-in AI travel assistant.",
+    "I worked as a lead developer and pitched the idea for the product. Specifically focusing on backend services and APIs that support the AI assistant. Designed and built the user interface and visual identity",
   ],
   tools: ['Ruby on Rails', 'HTML/CSS', 'JavaScript', 'RubyLLM'],
   thumbnail: 'https://files.catbox.moe/kyjivl.jpg',
@@ -79,7 +79,7 @@ export const projects = [
   summary: "An animated film about the mistranslation of Pandora's Jar",
   description: [
     "A work in progress. Pandora's myth has been mistranslated and misrepresented for millenia. The most common version of the myth is the one where Pandora opens a box, what if it was never a box to begin with?",
-    "This project would not have been possible without the ArtsLink NB Creation Grant."
+    "This project was made possible thanks to the ArtsLink NB Creation Grant."
   ],
   tools: ['Blender','Photoshop', 'DavinciResolve','Eagle Animation','Krita', 'Animlab'],
   thumbnail: 'projects/coral-reef-cover.jpg',

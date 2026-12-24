@@ -2,7 +2,7 @@
 export const site = {
   name: 'Lila Vair',
   footerName: 'Lila V.',
-  tagline: 'Creative Technologist & Multimedia Animator',
+  tagline: 'Fullstack Developer & Multimedia Animator',
   email: 'lilavair@proton.me',
   // used on the homepage and About page, e.g. 'projects/me.jpg'
   portrait: '../me.png',
